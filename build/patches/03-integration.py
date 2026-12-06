@@ -7,6 +7,10 @@ usage: 03-integration.py <trunk> <repo-root>
   * user/Makefile builds the new user/wrtmax module (installs the WrtMax tools)
   * user/rc/rc.c runs /sbin/wrtmax-first-boot right before the stock
     /etc/storage/started_script.sh hook (that file has no upstream default)
+  * user/dropbear/Makefile gets --disable-zlib so the SSH server does not
+    require libz during the build (the K2P menuconfig disables every package
+    that would otherwise pull zlib in, so Dropbear's configure test fails with
+    "zlib missing"; Dropbear works fine without SSH compression).
 """
 import os
 import re
@@ -40,6 +44,40 @@ def sub_once(path, pattern, repl, label, flags=re.M):
     print("%s: patched" % label)
 
 
+def patch_dropbear_no_zlib(trunk):
+    """Append --disable-zlib to every ./configure invocation in dropbear.
+
+    Rationale: the K2P menuconfig disables every optional package that used
+    to drag zlib into the target tree, so Dropbear's `checking for deflate in
+    -lz` probe fails and aborts the whole build. Dropbear's SSH compression is
+    optional; disabling it keeps the build self-contained and shaves a few
+    KiB off the image.
+    """
+    db_mk = os.path.join(trunk, "user", "dropbear", "Makefile")
+    if not os.path.isfile(db_mk):
+        print("dropbear/Makefile: not present; skipping zlib patch")
+        return
+
+    text = read(db_mk)
+    if "--disable-zlib" in text:
+        print("dropbear/Makefile: --disable-zlib already present")
+        return
+
+    # Match ./configure when followed by whitespace, semicolon, line
+    # continuation, or end of line. Guard against double-insertion just in
+    # case a future upstream already carries the flag on some branches.
+    new, count = re.subn(
+        r'(\./configure)(?=[\s;\\]|$)',
+        r'\1 --disable-zlib',
+        text,
+    )
+    if count == 0:
+        sys.exit("dropbear/Makefile: ./configure anchor not found in %s" % db_mk)
+
+    write(db_mk, new)
+    print("dropbear/Makefile: patched (--disable-zlib added to %d configure call(s))" % count)
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit("usage: 03-integration.py <trunk> <repo-root>")
@@ -58,6 +96,8 @@ def main():
     sub_once(rc_c, r'^([ \t]*)system\("/etc/storage/started_script\.sh &"\);',
              r'\1system("/sbin/wrtmax-first-boot &");\n\1system("/etc/storage/started_script.sh &");',
              "rc.c first-boot hook")
+
+    patch_dropbear_no_zlib(trunk)
 
     module = os.path.join(trunk, "user", "wrtmax")
     os.makedirs(module, exist_ok=True)
