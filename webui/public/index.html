@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="application-name" content="WrtMax">
+<title>WrtMax</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link id="theme-css" rel="stylesheet" href="css/theme-light.css">
+<link rel="stylesheet" href="css/layout.css">
+<link id="rtl-css" rel="stylesheet" href="css/rtl.css" disabled>
+<script src="js/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button id="burger" class="burger" type="button" aria-label="Menu">&#9776;</button>
+  <div class="brand">
+    <img data-logo src="assets/logo.svg" alt="WrtMax">
+    <div class="brand-text">
+      <strong>WrtMax</strong>
+      <small>FIRMWARE SOLUTIONS</small>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div id="badges" class="badges" aria-live="polite"></div>
+  <button id="lang-toggle" class="icon-btn" type="button">&#1593;&#1585;&#1576;&#1610;</button>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Theme">&#9790;</button>
+</header>
+
+<div id="reboot-banner" class="banner" role="status" hidden style="margin:12px 16px 0">
+  <span data-i18n="common.reboot_required">A reboot is required for these changes.</span>
+  <button class="btn" type="button" data-act="reboot-now" data-i18n="common.reboot_now">Reboot now</button>
+</div>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Sections">
+    <nav id="nav"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+  <main id="main" class="main" aria-live="polite"></main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

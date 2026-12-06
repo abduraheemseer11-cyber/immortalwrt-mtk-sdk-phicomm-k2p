@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WrtMax · Sign in</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link id="theme-css" rel="stylesheet" href="css/theme-light.css">
+<link rel="stylesheet" href="css/layout.css">
+<link id="rtl-css" rel="stylesheet" href="css/rtl.css" disabled>
+<script src="js/theme.js"></script>
+</head>
+<body>
+<div class="login-wrap">
+  <form id="login" class="card login-card" novalidate>
+    <div class="login-tools">
+      <button id="lang-toggle" class="icon-btn" type="button">&#1593;&#1585;&#1576;&#1610;</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Theme">&#9790;</button>
+    </div>
+    <img class="logo" data-logo src="assets/logo.svg" alt="WrtMax Firmware Solutions">
+    <h1 style="text-align:center;font-size:20px" data-i18n="login.title">Sign in</h1>
+    <p class="muted small" style="text-align:center" data-i18n="login.hint">Administration access for this access point.</p>
+    <div class="stack" style="display:grid;gap:12px">
+      <div class="field">
+        <label for="user" data-i18n="login.user">Username</label>
+        <input id="user" name="user" type="text" value="admin" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="pass" data-i18n="login.pass">Password</label>
+        <input id="pass" name="pass" type="password" autocomplete="current-password" required>
+      </div>
+    </div>
+    <p id="login-error" class="error-text" role="alert"></p>
+    <button class="btn block" type="submit" data-i18n="login.submit">Sign in</button>
+    <p class="login-footer">
+      <span data-i18n="login.footer">Support</span>
+      <a href="tel:776538297">776 538 297</a>
+    </p>
+  </form>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('login');
+  var err = document.getElementById('login-error');
+
+  function basic(user, pass) {
+    return 'Basic ' + btoa(unescape(encodeURIComponent(user + ':' + pass)));
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.textContent = '';
+    var user = form.user.value.trim();
+    var pass = form.pass.value;
+    if (!user || !pass) {
+      err.textContent = WrtI18n.t('login.bad');
+      return;
+    }
+    fetch('wrtmax.cgi?a=status', {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: { Authorization: basic(user, pass) }
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('denied'); }
+      return res.json();
+    }).then(function (data) {
+      if (!data.ok) { throw new Error('denied'); }
+      location.replace('index.html');
+    }).catch(function () {
+      err.textContent = WrtI18n.t('login.bad');
+      form.pass.value = '';
+      form.pass.focus();
+    });
+  });
+
+  var lang = document.getElementById('lang-toggle');
+  lang.addEventListener('click', function () { WrtI18n.toggle(); });
+  document.getElementById('theme-toggle').addEventListener('click', function () { WrtTheme.toggle(); });
+  WrtI18n.init();
+})();
+</script>
+</body>
+</html>

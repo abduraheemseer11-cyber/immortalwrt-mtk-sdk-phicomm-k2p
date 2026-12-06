@@ -1,0 +1,106 @@
+name: Build WrtMax K2P firmware
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label for the image (default: dev-<short sha>)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-k2p-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    env:
+      WORKDIR: ${{ github.workspace }}/.work
+      OUTDIR: ${{ github.workspace }}/dist
+      CCACHE_DIR: ${{ github.workspace }}/.work/ccache
+      RT_N56U_REF: master
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          elif [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Building WrtMax K2P version ${VERSION}"
+
+      - name: Install Padavan build dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q \
+            build-essential gawk bison flex texinfo fakeroot ccache \
+            python3-docutils python3 libgmp-dev libmpc-dev libmpfr-dev \
+            libncurses5-dev libltdl-dev libtool-bin autopoint gettext automake \
+            cmake gperf help2man pkg-config zlib1g-dev unzip xxd cpio git curl \
+            wget kmod locales
+
+      - name: Restore toolchain and ccache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .work/ccache
+            .work/rt-n56u/toolchain-mipsel/toolchain-3.4.x
+          key: k2p-toolchain-ccache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            k2p-toolchain-ccache-${{ runner.os }}-
+
+      - name: Build firmware
+        shell: bash
+        run: |
+          set -o pipefail
+          bash build/build.sh \
+            --version "${{ steps.version.outputs.version }}" \
+            --workdir "$WORKDIR" \
+            --outdir "$OUTDIR"
+
+      - name: Verify image size
+        shell: bash
+        run: |
+          bash scripts/verify_size.sh "dist/WrtMax_K2P_${{ steps.version.outputs.version }}.trx" \
+            | tee dist/size-report.txt
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WrtMax_K2P_${{ steps.version.outputs.version }}
+          path: |
+            dist/WrtMax_K2P_${{ steps.version.outputs.version }}.trx
+            dist/WrtMax_K2P_${{ steps.version.outputs.version }}.trx.sha256
+            dist/build.log
+            dist/size-report.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: WrtMax K2P ${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/WrtMax_K2P_${{ steps.version.outputs.version }}.trx
+            dist/WrtMax_K2P_${{ steps.version.outputs.version }}.trx.sha256
+            dist/build.log

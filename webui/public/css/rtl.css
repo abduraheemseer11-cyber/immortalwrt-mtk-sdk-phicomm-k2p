@@ -1,0 +1,29 @@
+/* Right-to-left overrides. Loaded (enabled) only when the active language is Arabic;
+   js/i18n.js sets html[dir="rtl"] and toggles this stylesheet. */
+html[dir="rtl"] body { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; }
+html[dir="rtl"] .brand-text strong,
+html[dir="rtl"] .brand-text small { text-align: right; }
+html[dir="rtl"] .brand { flex-direction: row; }
+html[dir="rtl"] .sidebar { border-inline-start: 1px solid rgba(255, 255, 255, 0.08); }
+html[dir="rtl"] .nav-item { text-align: right; }
+html[dir="rtl"] .kv { grid-template-columns: minmax(0, 1fr) minmax(120px, auto); }
+html[dir="rtl"] .kv dt { text-align: right; }
+html[dir="rtl"] .kv dd { text-align: right; }
+html[dir="rtl"] .card { box-shadow: -1px 1px 3px rgba(15, 23, 42, 0.08); }
+html[dir="rtl"] .banner { border-inline-start-width: 4px; }
+html[dir="rtl"] .note { border-inline-start: 3px solid var(--primary); }
+html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
+html[dir="rtl"] input, html[dir="rtl"] select, html[dir="rtl"] textarea { direction: ltr; text-align: start; }
+html[dir="rtl"] input[type="text"][name="ssid"], html[dir="rtl"] input[name="ip"],
+html[dir="rtl"] input[name="mask"], html[dir="rtl"] input[name="gateway"],
+html[dir="rtl"] input[name="dns"], html[dir="rtl"] input[name="whitelist"] { text-align: left; }
+html[dir="rtl"] .field .hint, html[dir="rtl"] .field label { text-align: start; }
+html[dir="rtl"] .actions, html[dir="rtl"] .row { justify-content: flex-start; }
+html[dir="rtl"] .icon-btn, html[dir="rtl"] .btn { font-family: inherit; }
+html[dir="rtl"] .toasts { inset-inline-end: auto; inset-inline-start: 16px; }
+html[dir="rtl"] .toast { text-align: right; }
+html[dir="rtl"] .login-tools { flex-direction: row-reverse; }
+html[dir="rtl"] .login-footer { direction: rtl; }
+html[dir="rtl"] .chev, html[dir="rtl"] .back-arrow { transform: scaleX(-1); display: inline-block; }
+html[dir="rtl"] .toast { animation-name: wrt-in-rtl; }
+@keyframes wrt-in-rtl { from { transform: translateX(-8px); opacity: 0; } to { transform: none; opacity: 1; } }

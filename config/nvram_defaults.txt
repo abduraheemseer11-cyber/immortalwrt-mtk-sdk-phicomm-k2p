@@ -1,0 +1,45 @@
+# WrtMax baseline nvram (key=value). Applied by first_boot.sh once per flash and
+# again after a factory reset. Mirrors the defaults compiled into defaults.c
+# by build/patches/01-defaults.py.
+#
+# Operation mode: 3 = Access Point (WAN bridged into br0, WAN-as-LAN)
+sw_mode=3
+# Static management address; the LAN DHCP server and DHCP client stay off
+lan_proto_x=0
+lan_ipaddr=192.168.1.20
+lan_netmask=255.255.255.0
+lan_gateway=192.168.1.1
+lan_dns_x=0
+lan_dns1=192.168.1.1
+lan_dhcpd_x=0
+lan_stp=1
+# SSH disabled; the WebUI opens a timed window only on request
+sshd_enable=0
+sshd_wopen=0
+# 2.4 GHz (rt_*): open network, channel 6, 20 MHz, 100 % power, country SA
+rt_ssid=AbduRaheem_2G
+rt_auth_mode=open
+rt_wpa_mode=0
+rt_channel=6
+rt_HT_BW=0
+rt_TxPower=100
+rt_country_code=SA
+rt_mode_x=0
+# 5 GHz (wl_*): open network, channel 36, 20/40 MHz, 100 % power, country SA
+wl_ssid=AbduRaheem_5G
+wl_auth_mode=open
+wl_wpa_mode=0
+wl_channel=36
+wl_HT_BW=1
+wl_TxPower=100
+wl_country_code=SA
+wl_mode_x=0
+# WrtMax identity and protection state
+wrtmax_brand=WrtMax
+wrtmax_support=776 538 297
+wrtmax_rogue_guard=1
+wrtmax_dhcp_whitelist=
+wrtmax_ssh_until=0
+# Administration (Basic auth enforced by httpd). Change the password on first use.
+http_username=admin
+http_passwd=admin

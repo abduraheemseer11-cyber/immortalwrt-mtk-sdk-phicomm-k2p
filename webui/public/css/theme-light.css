@@ -1,0 +1,23 @@
+/* WrtMax light palette (design tokens only; layout lives in layout.css) */
+:root {
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --navbar: #1E3A5F;
+  --sidebar: #24476F;
+  --primary: #2563EB;
+  --primary-contrast: #FFFFFF;
+  --secondary: #0EA5A4;
+  --text: #1F2937;
+  --text-2: #6B7280;
+  --border: #E5E7EB;
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --error: #DC2626;
+  --info: #0284C7;
+  --input: #FFFFFF;
+  --chip: #EEF2FF;
+  --on-bar: #F8FAFC;
+  --on-bar-2: #CBD5E1;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
