@@ -1,0 +1,3 @@
+config rogue_dhcp 'filter'
+        option enabled '0'
+        option trusted_uplink ''

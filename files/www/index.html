@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e3a5f">
+<title>WrtMax • K2P</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--nav:#24476f;--top:#1e3a5f;--blue:#2563eb;--teal:#0ea5a4;--fg:#1f2937;--muted:#6b7280;--line:#e5e7eb}
+[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--nav:#111827;--top:#111827;--blue:#3b82f6;--teal:#0ea5a4;--fg:#e5e7eb;--muted:#94a3b8;--line:#334155}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:64px;background:var(--top);color:white;display:flex;align-items:center;gap:14px;padding:0 16px;position:sticky;top:0;z-index:4}
+header img{width:44px;height:44px;object-fit:contain}header strong{font-size:18px}.menu{border:0;background:transparent;color:white;font-size:25px;cursor:pointer}
+.layout{display:flex;min-height:calc(100vh - 64px)}aside{width:245px;background:var(--nav);color:white;padding:18px 12px;flex-shrink:0}
+aside button{display:block;width:100%;text-align:start;padding:12px;border:0;border-radius:8px;color:white;background:transparent;font-size:15px;cursor:pointer}
+aside button.active,aside button:hover{background:#ffffff20}.main{padding:22px;width:100%;max-width:1100px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 16px #00000008}
+.card h2{font-size:17px;margin:0 0 14px}.status{color:#16a34a;font-weight:650}.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+label{display:block;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.btn{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 16px;margin-top:14px;cursor:pointer}.secondary{background:var(--teal)}
+.notice{border-inline-start:4px solid #f59e0b;padding:12px;background:var(--card);border-radius:8px;margin:16px 0;color:var(--muted)}
+.hidden{display:none}.toolbar{margin-inline-start:auto;display:flex;gap:8px}.toolbar button{border:1px solid #ffffff55;background:transparent;color:white;border-radius:8px;padding:8px}
+footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){.layout{display:block}aside{position:fixed;inset:64px auto 0 0;width:260px;transform:translateX(-105%);transition:.2s;z-index:5}html[dir=rtl] aside{inset-inline-start:0;transform:translateX(105%)}aside.open{transform:translateX(0)}.main{padding:16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button class="menu" id="menu" aria-label="Menu">☰</button><img src="/wrtmax-logo.png" alt="WrtMax"><strong>WrtMax</strong><span class="muted">Firmware Solutions</span><div class="toolbar"><button id="lang">العربية</button><button id="theme">◐</button></div></header>
+<div class="layout">
+<aside id="sidebar"><button class="active" data-page="home" data-en="Overview" data-ar="نظرة عامة">Overview</button><button data-page="wifi" data-en="Wireless" data-ar="اللاسلكي">Wireless</button><button data-page="network" data-en="Network" data-ar="الشبكة">Network</button><button data-page="security" data-en="Security" data-ar="الحماية">Security</button></aside>
+<main class="main">
+<section id="home">
+<h1 data-en="Access Point overview" data-ar="نظرة عامة على نقطة الوصول">Access Point overview</h1><p class="muted" data-en="Phicomm K2P • ImmortalWrt • WrtMax" data-ar="Phicomm K2P • ImmortalWrt • WrtMax">Phicomm K2P • ImmortalWrt • WrtMax</p>
+<div class="notice" data-en="Security notice: open Wi-Fi, an empty root password and HTTP management are unsafe. Restrict access to a trusted LAN and set a root password immediately." data-ar="تنبيه أمني: الشبكة المفتوحة وكلمة مرور root الفارغة وإدارة HTTP غير آمنة. قيّد الوصول بالشبكة الموثوقة وعيّن كلمة مرور فوراً.">Security notice: open Wi-Fi, an empty root password and HTTP management are unsafe.</div>
+<div class="grid"><div class="card"><h2 data-en="Device" data-ar="الجهاز">Device</h2><div class="row"><span>Model</span><b>Phicomm K2P</b></div><div class="row"><span>Platform</span><b>MT7621A</b></div><div class="row"><span>Role</span><b>Access Point</b></div></div><div class="card"><h2 data-en="Management" data-ar="الإدارة">Management</h2><div class="row"><span>IP</span><b>192.168.1.20</b></div><div class="row"><span>Protocol</span><b>HTTP :80</b></div><div class="row"><span>DHCP</span><b class="status">Disabled</b></div></div></div>
+</section>
+<section id="wifi" class="hidden"><h1 data-en="Wireless settings" data-ar="إعدادات اللاسلكي">Wireless settings</h1><div class="grid">
+<div class="card"><h2>2.4 GHz</h2><label>SSID</label><input value="AbduRaheem_2G"><label>Channel</label><select><option>6 (default)</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select><label>Width</label><select><option>20 MHz</option><option>40 MHz</option></select><p class="muted">Security: Open</p></div>
+<div class="card"><h2>5 GHz</h2><label>SSID</label><input value="AbduRaheem_5G"><label>Channel</label><select><option>36 (default)</option><option>40</option><option>44</option><option>48</option><option>149</option><option>153</option><option>157</option><option>161</option></select><label>Width</label><select><option>40 MHz</option><option>20 MHz</option><option>80 MHz</option></select><p class="muted">Security: Open</p></div></div><p class="muted">This compact build includes the branded overview. Apply radio changes through the supported system configuration interface/SSH.</p></section>
+<section id="network" class="hidden"><h1 data-en="Network" data-ar="الشبكة">Network</h1><div class="card"><div class="row"><span>LAN address</span><b>192.168.1.20/24</b></div><div class="row"><span>WAN port</span><b>Bridged into LAN</b></div><div class="row"><span>STP</span><b>Enabled</b></div><div class="row"><span>DHCP / DHCPv6</span><b>Disabled</b></div></div></section>
+<section id="security" class="hidden"><h1 data-en="Security" data-ar="الحماية">Security</h1><div class="card"><p>Rogue DHCP filtering is optional and disabled until the trusted upstream bridge port is configured.</p><p>HTTP-only management and an empty root password are not recommended.</p></div></section>
+<footer>WrtMax Firmware Solutions • Phicomm K2P</footer>
+</main></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');
+$$('aside button').forEach(b=>b.onclick=()=>{$$('aside button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('main section').forEach(s=>s.classList.add('hidden'));$('#'+b.dataset.page).classList.remove('hidden');$('#sidebar').classList.remove('open')});
+$('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+let ar=false;$('#lang').onclick=()=>{ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$$('[data-en]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.en);$('#lang').textContent=ar?'English':'العربية'};
+</script>
+</body></html>

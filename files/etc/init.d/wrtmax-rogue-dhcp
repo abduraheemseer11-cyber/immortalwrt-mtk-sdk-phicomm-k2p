@@ -1,0 +1,22 @@
+#!/bin/sh /etc/rc.common
+# Optional DHCP-server guard for a transparent bridge.
+# Disabled by default; requires a correctly identified trusted uplink.
+START=95
+STOP=10
+
+start() {
+        config="/etc/config/wrtmax"
+        enabled="$(uci -q get wrtmax.filter.enabled)"
+        uplink="$(uci -q get wrtmax.filter.trusted_uplink)"
+        [ "$enabled" = "1" ] || return 0
+        [ -n "$uplink" ] || { logger -t wrtmax "Rogue DHCP guard not started: trusted_uplink is empty"; return 1; }
+        case "$uplink" in *[!a-zA-Z0-9_.:-]*) logger -t wrtmax "Invalid uplink interface"; return 1;; esac
+        nft delete table bridge wrtmax 2>/dev/null || true
+        nft add table bridge wrtmax || return 1
+        nft 'add chain bridge wrtmax prerouting { type filter hook prerouting priority -300; policy accept; }' || return 1
+        nft add rule bridge wrtmax prerouting iifname != "$uplink" udp sport 67 drop
+}
+
+stop() {
+        nft delete table bridge wrtmax 2>/dev/null || true
+}
