@@ -1,7 +1,5 @@
 #!/bin/bash
 #
-# Copyright (c) 2019-2020 P3TERX <https://p3terx.com>
-#
 # File name: diy-part2.sh
 # Description: OpenWrt DIY script part 2 (After Update feeds)
 #
@@ -21,7 +19,6 @@ echo 'WNMEnable=1' >> package/kernel/mt-drivers/mt_wifi/files/mt7615.1.2G.dat
 echo 'WNMEnable=1' >> package/kernel/mt-drivers/mt_wifi/files/mt7615.1.5G.dat
 
 # 4. نسخ مجلد الملفات المخصصة (الشعار، الإعدادات، البانر) إلى النظام
-# ملاحظة: تأكد من أنك ترفع مجلد files إلى جذر المستودع
 if [ -d "files" ]; then
     echo "Copying custom files overlay..."
     cp -a files/* package/base-files/files/
@@ -30,7 +27,7 @@ else
     echo "Warning: files directory not found!"
 fi
 
-# 5. إزالة حزمة اللغة الصينية لضمان بقاء النظام بالإنجليزية وتوفير المساحة
+# 5. إزالة حزمة اللغة الصينية لضمان بقاء النظام بالإنجليزية
 if [ -f .config ]; then
     sed -i '/CONFIG_PACKAGE_luci-i18n-base-zh-cn=y/d' .config
     sed -i '/CONFIG_LUCI_LANG_zh_Hans=y/d' .config
